@@ -1,0 +1,507 @@
+
+.wrapper .page-wrap .app-sidebar .sidebar-header{
+    padding: 13px 8px !important;
+}
+
+.name-user{
+    color: #fff;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.auth-wrapper .authentication-form .logo-centered{
+    width: 180px;
+}
+
+.auth-wrapper .authentication-form{
+    padding: 80px 0;
+}
+
+.wrapper .page-wrap .app-sidebar .sidebar-header .header-brand .logo-img{
+    width: 70px;
+    text-align: center;
+}
+
+/* Addons formularios */
+.tooltips .form-group{
+    position: relative;
+}
+.tooltips .form-group .form-control {
+    padding-left: 40px;
+}
+.tooltips .form-group .form-control ~ i {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    font-size: 1.3rem;
+}
+.header-danger{
+    background-color: #f5365c !important;
+    color: #FFF;
+}
+.header-danger .close{
+    color: #fff;
+}
+
+.sw-theme-default .sw-toolbar{
+    background: transparent;
+}
+
+.btn-outline {
+    background-color: transparent;
+    background-image: none;
+}
+
+.btn-outline:hover {
+    box-shadow: 0 2px 12px -3px rgba(0,0,0,0.5);
+}
+
+.lbl-table {
+    box-shadow: 0 5px 4px -2px rgba(51, 51, 51, 0.16);
+    border-radius: 5px;
+    padding: 1px 10px;
+    color: #fff;
+    display: inline-block;
+}
+
+/* Estilos para el svg del logo */
+.authentication-form .logo-centered a > img{
+    width: 166px;
+}
+.header-brand-img{
+    width: 44px;
+}
+
+.card .nav-pills.custom-pills .nav-link.active{
+    color: #1959b1;
+    opacity: 1;
+    background-color: transparent;
+    border-bottom: 2px solid #1959b1;
+}
+
+
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-lavel{
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+.gj-picker-md [role="header"],
+.gj-picker-md table tr td.selected.gj-cursor-pointer div{
+    background-color: #404E67 !important;
+}
+
+/* .gj-picker-md [role="footer"] button.gj-button-md */
+.gj-picker-md [role="footer"] button.gj-button-md:nth-child(1){
+    display: none !important;
+    color: #f5365c !important;
+}
+
+.gj-picker-md [role="footer"] button.gj-button-md:nth-child(2){
+    background-color: #2dce89 !important;
+    color: #fff !important;
+}
+
+/* Tema customizado de colores a bernardino */
+/* Color bg #1959b1 */
+.wrapper .header-top[header-theme="utitalco"]{
+    background-color: #11386f;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-header{
+    background-color: #11386f;
+}
+
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-lavel{
+    background-color: #19417a;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content{
+    background-color: #1959b1;
+}
+
+.bg-blue{
+    background-color: #1959b1 !important;
+}
+
+.auth-wrapper .lavalite-bg .lavalite-overlay{
+    background: linear-gradient(135deg, rgba(46,52,81,0.4) 0%, rgba(65, 102, 189, 0.77) 100%);
+}
+
+/* Menu */
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.has-sub .submenu-content .menu-item.active,
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.has-sub .submenu-content .menu-item.active i{
+    color: #11386f;
+    font-weight: 700;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item .submenu-content{
+    background-color: #fff;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.open::after,
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.nav-collapsed-open::after,
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.active::after{
+    background-color: #2dce89;
+    height: 51px;
+    top: 0;
+}
+
+.menu-collapsed .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.has-sub.text-capitalize a,
+.menu-collapsed .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.has-sub.text-capitalize-open a{
+    text-align: center;
+}
+
+.menu-collapsed .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.has-sub.text-capitalize a i,
+.menu-collapsed .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.has-sub.text-capitalize-open a i{
+    margin-right: 0px;
+}
+
+.menu-collapsed .page-wrap .app-sidebar.colored{
+    width: 72px;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item{transition: all .3s;}
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.open{
+    background-color: #11386f;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.nav-collapsed-open a.active i{
+    color: #2dce89;
+}
+
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item .submenu-content a:not(.active),
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item .submenu-content a:not(.active) i{
+    color: #fff !important;
+    background-color: #11386f;
+}
+
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.has-sub .submenu-content .menu-item{
+    padding-left: 40px;
+}
+
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.nav-collapsed-open::after{
+    border-radius: 10px;
+    color: #fff;
+    content: " ";
+    height: 30px;
+    left: 0;
+    position: absolute;
+    top: 10px;
+    width: 3px;
+}
+
+/* Login */
+.container-login{
+    position: relative;
+}
+
+.auth-wrapper .lavalite-bg{
+    background-position: bottom;
+}
+
+.container-auth{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 100vh;
+    background-color: rgba(255, 255, 255, .5);
+    padding: 0 1rem !important;
+    z-index: 1;
+}
+
+@media screen and (max-width: 767px) {
+    .container-auth{
+        /* transform: translateY(0); */
+        background-color: rgba(255, 255, 255, .3);
+    }   
+}
+/* Logo */
+.wrapper .page-wrap .app-sidebar .sidebar-header .header-brand{
+    position: relative;
+    left: 0;
+    transition: left .6s;
+}
+.wrapper.menu-collapsed .page-wrap .app-sidebar .sidebar-header .header-brand{
+    position: relative;
+    left: -13px;
+}
+
+/* Sweetalert */
+.swal2-title{
+    font-size: 1.2em !important;
+}
+
+.swal2-content{
+    font-size: 0.69em !important;
+    padding: 0 !important;
+}
+
+.swal2-content h5{
+    font-size: 1.1rem !important;
+}
+
+.swal2-actions button{
+    padding: 6px 14px !important;
+    height: 35px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+.swal2-timer-progress-bar{
+    background-color: rgb(202, 11, 11) !important;
+}
+
+/* Cards */
+.card.card-state::after{
+    content: '';
+    width: 5px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.card.card-state.card-state-info::after{
+    background-color: rgb(17, 56, 111);
+}
+.card.card-state.card-state-danger::after{
+    background-color: #f5365c;
+}
+.card.card-state.card-state-success::after{
+    background-color: #2dce89;
+}
+
+.card .card-body ul.card-list{
+    padding: 0;
+    margin: 0;
+}
+
+.card .card-body ul.card-list li{
+    list-style: none;
+    font-size: 0.88rem;
+}
+
+.card .card-body .state ul.card-list{
+    margin-left: 15px;
+}
+
+/* Full Calendar */
+.fc .fc-toolbar .fc-button{
+    background-color: #11386f;
+}
+
+.fc-today, .cal-day-today{
+    background-color: rgba(17, 56, 111, 0.25) !important;
+}
+
+.select2-container--open {
+    z-index: 99999999999999;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #11386F;
+    border-radius: 10px;
+}
+
+.hidden{
+    display: none !important;
+}
+
+.ocultar{
+    display: none;
+}
+
+.btn-xs {
+    margin: 2.5px 0px;
+}
+
+.form-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+label{
+    /* width: 80%; */
+}
+
+.label-sugerencias{
+    width: 100%;
+}
+
+.btn-theme-lion {
+    color: #fff !important;
+    background-color: #1959B1;
+    border: 1px solid #1959B1;
+}
+
+.select2{
+    width: 100% !important;
+}
+
+.container-rbtn-si{
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.card .card-header{
+    justify-content: center !important;
+}
+
+.input-group.col-md-12.col-sm-12.col-xs-12{
+    padding: 0px !important;
+}
+
+.container-rbtn-si > div{
+    padding: 0 30px;
+}
+
+.text-warning{
+    color: #ff9900 !important;
+}
+
+thead {
+    background-color: white !important;
+}
+
+.table {
+    color: black !important;
+}
+
+.table thead th {
+    color: black !important;
+    font-weight: bold;
+}
+
+.card.card-state.card-state-primary::after{
+    background-color: #007bff;
+    height: 100%;
+    top: 0;
+}
+
+.card.card-state.card-state-info::after{
+    background-color: #11cdef;
+    height: 100%;
+    top: 0;
+}
+
+.card.card-state.card-state-danger::after{
+    background-color: #fb6340;
+    height: 100%;
+    top: 0;
+}
+
+.card.card-state.card-state-warning::after{
+    background-color: #f5365c;
+    height: 100%;
+    top: 0; 
+}
+
+.card.card-state.card-state-success::after{
+    background-color: #2dce89;
+    height: 100%;
+    top: 0; 
+}
+
+a.tooltips span.spanValidacionLogin{
+    top:-25px !important;
+}
+
+.cursor-pointer{
+    cursor: pointer;
+}
+
+.dataTables_paginate .pagination li.paginate_button.page-item.active a{
+    background-color: #007bff !important;
+    color: #fff !important;
+}
+
+@media screen and (max-width: 570px) {
+    li.paginate_button.previous {
+        display: block;
+    }
+ 
+    li.paginate_button.next {
+        display: block;
+    }
+
+    li.paginate_button.active {
+        display: block;
+    }
+ 
+    li.paginate_button {
+        display: none;
+    }
+}
+
+.text-break{
+    word-break: break-all;
+}
+
+.nav-pills .nav-link {
+    border-radius: 0.25rem;
+    background-color: rgba(180,161,161,0.3);
+}
+
+.accordion {
+            margin: 15px;
+        }
+        .accordion .fa {
+            margin-right: 0.2rem;
+        }
+
+.pregunta {
+    margin-left:15px;
+    margin-right:15px;
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+    transition: all 0.3s ease;
+}
+.pregunta:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.pregunta p {
+    font-weight: 500;
+    margin: 0 0 12px 0;
+    color: #34495e;
+    font-size: 16px;
+}
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.opcion {
+    display: flex;
+    align-items: center;
+}
+.opcion input {
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+.opcion label {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* El Bootstrap incluido (v4.1.3) es anterior a la 4.4, que fue donde se agrego
+   .modal-xl; sin esta regla la clase no tiene efecto y el modal queda con el
+   ancho por defecto (pequeño). Se agrega aqui con el mismo valor oficial de Bootstrap. */
+@media (min-width: 1200px) {
+    .modal-xl {
+        max-width: 1140px;
+    }
+}

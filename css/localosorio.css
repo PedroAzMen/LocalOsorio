@@ -1,0 +1,45 @@
+/* Paleta Local Osorio */
+:root {
+    --lo-oscuro: #3d1035;
+    --lo-primario: #5b1a4f;
+    --lo-medio: #7d2a6b;
+    --lo-acento: #e85d9a;
+    --lo-suave: #fbe4ef;
+}
+
+.wrapper .header-top[header-theme="localosorio"] { background-color: var(--lo-primario); }
+.wrapper .page-wrap .app-sidebar.colored .sidebar-header { background-color: var(--lo-oscuro); }
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content { background-color: var(--lo-medio); }
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.open { background-color: var(--lo-primario); }
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item .submenu-content a:not(.active),
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item .submenu-content a:not(.active) i {
+    background-color: var(--lo-primario);
+}
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.has-sub .submenu-content .menu-item.active,
+.wrapper .page-wrap .app-sidebar .sidebar-content .nav-container .navigation-main .nav-item.has-sub .submenu-content .menu-item.active i {
+    color: var(--lo-primario);
+}
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.open::after,
+.wrapper .page-wrap .app-sidebar.colored .sidebar-content .nav-container .navigation-main .nav-item.active::after { background-color: var(--lo-acento); }
+.bg-blue { background-color: var(--lo-medio) !important; }
+.btn-theme-lion { background-color: var(--lo-medio); border-color: var(--lo-medio); }
+.auth-wrapper .lavalite-bg .lavalite-overlay { background: linear-gradient(135deg, rgba(61,16,53,.55) 0%, rgba(232,93,154,.7) 100%); }
+.overlayCargue { background-color: rgba(61,16,53,.75); }
+.overlayText > img { width: 120px; }
+
+/* Tarjetas de indicadores del inicio */
+.card-indicador { border-left: 4px solid var(--lo-acento); }
+.card-indicador .valor { font-size: 1.6rem; font-weight: 800; color: var(--lo-oscuro); }
+.card-indicador .etiqueta { color: #6c757d; font-weight: 600; text-transform: uppercase; font-size: .75rem; }
+.card-indicador i { font-size: 2rem; color: var(--lo-acento); }
+
+/* Factura */
+.tabla-detalle-factura td, .tabla-detalle-factura th { vertical-align: middle !important; }
+.tabla-detalle-factura .select2-container { min-width: 220px; }
+.totales-factura { font-size: 1.05rem; }
+.totales-factura .total { font-size: 1.4rem; font-weight: 800; color: var(--lo-oscuro); }
+
+/* Agenda */
+.fc-event { cursor: pointer; }
+.leyenda-estado { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+.swatch-color { width: 60px; height: 38px; padding: 2px; }

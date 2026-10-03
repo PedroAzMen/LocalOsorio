@@ -1,0 +1,7 @@
+# Credenciales por entorno (usar php/conexion/params.example.php como plantilla)
+php/conexion/params.php
+
+# Archivos temporales / logs
+*.log
+*Zone.Identifier
+.vscode/sftp.json

@@ -1,0 +1,9 @@
+{
+  "license": "MIT",
+  "require": {
+    "setasign/fpdf": "1.8.1",
+    "setasign/fpdi": "2.3.6",
+    "phpoffice/phpspreadsheet": "1.23.0",
+    "phpmailer/phpmailer": "6.5"
+  }
+}
