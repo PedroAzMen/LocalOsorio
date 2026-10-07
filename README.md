@@ -25,7 +25,7 @@ Construido con la misma arquitectura y librerías del proyecto AnaRvo: PHP 8 + M
 3. Publicar la carpeta en Apache (por ejemplo `http://localhost/LocalOsorio/`).
 4. Ingresar con el usuario inicial y **cambiar la contraseña** desde el menú del usuario:
    - Usuario: `ADMIN@LOCALOSORIO.COM`
-   - Contraseña: `Admin123*`
+   - Contraseña: `123456`
 5. Configurar en orden: **Parámetros → Datos del Local**, **Profesionales** y **Servicios**.
 
 Opcional: para mostrar el logo en la factura, guardar un PNG en `img/logo_factura.png`.

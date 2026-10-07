@@ -103,9 +103,9 @@ CREATE TABLE `usuarios` (
   CONSTRAINT `fk_usuarios_roles` FOREIGN KEY (`id_roles`) REFERENCES `roles` (`id_roles`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
--- Usuario inicial: ADMIN@LOCALOSORIO.COM / Admin123*  (cambiar al primer ingreso)
+-- Usuario inicial: ADMIN@LOCALOSORIO.COM / 123456  (cambiar al primer ingreso)
 INSERT INTO `usuarios` (`id_usuarios`, `correo`, `contrasenia`, `nombre`, `apellido`, `telefono`, `documento`, `usuario_creacion`, `fecha_creacion`, `id_estado`, `home`, `id_roles`) VALUES
-(1, 'ADMIN@LOCALOSORIO.COM', '$argon2i$v=19$m=65536,t=4,p=1$WTJ2ZWdSVEFwQlk2SDNwUw$b7WyWB/UKW10HLHI/vtmbcoQhHGkhpMjeWgDANW5/Lc', 'ADMINISTRADOR', 'LOCAL OSORIO', '0000000000', '0000000000', 'SISTEMA', NOW(), 1, 1, 1);
+(1, 'ADMIN@LOCALOSORIO.COM', '$argon2i$v=19$m=65536,t=4,p=1$OFJGaFlFbUg0Z0hhNk1ueA$LMk4swKqnqfaJXZk8NyYyx54w84ol0HydaW4R9Ph6EE', 'ADMINISTRADOR', 'LOCAL OSORIO', '0000000000', '0000000000', 'SISTEMA', NOW(), 1, 1, 1);
 
 CREATE TABLE `usuarios_has_submodulos` (
   `id_submodulo` int(11) NOT NULL,
