@@ -140,7 +140,7 @@ class FacturaPdf extends custom_fpdf
         $this->SetFillColor(self::COLOR_PRIMARIO[0], self::COLOR_PRIMARIO[1], self::COLOR_PRIMARIO[2]);
         $this->SetTextColor(255, 255, 255);
         $this->SetFont('robotocondensed', 'B', 8);
-        $titulos = array('SERVICIO', 'PROFESIONAL', 'CANT.', 'V. UNIT.', 'TOTAL');
+        $titulos = array('DETALLE', 'PROFESIONAL', 'CANT.', 'V. UNIT.', 'TOTAL');
         $alineacion = array('L', 'L', 'C', 'R', 'R');
         foreach ($titulos as $i => $titulo) {
             $this->Cell($anchos[$i], 6, $titulo, 0, 0, $alineacion[$i], true);

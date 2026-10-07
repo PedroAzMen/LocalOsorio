@@ -28,6 +28,15 @@ try {
         case 'cargarServicios':
             $respuesta = model_cargar_select::cargarServicios();
             break;
+        case 'cargarItemsFactura':
+            $respuesta = model_cargar_select::cargarItemsFactura();
+            break;
+        case 'cargarCategoriasProductos':
+            $respuesta = model_cargar_select::cargarCategoriasProductos();
+            break;
+        case 'cargarTiposMovimientoManual':
+            $respuesta = model_cargar_select::cargarTiposMovimientoManual();
+            break;
         case 'cargarProfesionales':
             $respuesta = model_cargar_select::cargarProfesionales();
             break;

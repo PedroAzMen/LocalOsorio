@@ -49,12 +49,19 @@ class ModelInicio
         FROM facturas_detalle FD
         JOIN facturas F ON F.id_facturas = FD.id_facturas
         WHERE F.id_estados = 1 AND F.fecha >= ? AND F.fecha < DATE_ADD(?, INTERVAL 1 DAY)
-        GROUP BY FD.id_servicios, FD.descripcion
+        GROUP BY FD.id_servicios, FD.id_productos, FD.descripcion
         ORDER BY total DESC
         LIMIT 5", "ss", array($inicioMes, $hoy));
 
+        $stockBajo = conexion::consultar($mysqli, "SELECT nombre, stock, stock_minimo
+        FROM productos
+        WHERE id_estados = 1 AND stock <= stock_minimo
+        ORDER BY stock, nombre
+        LIMIT 15");
+
         $mysqli->close();
         return array(
+            'stockBajo' => $stockBajo,
             'status' => '1',
             'citasHoy' => $citasHoy,
             'ventasHoy' => $ventasHoy,

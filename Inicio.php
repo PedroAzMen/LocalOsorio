@@ -59,8 +59,12 @@ include_once('php/includes/template.php');
             <div class="card-body p-0"><ul class="list-group list-group-flush" id="listaCumpleanios"></ul></div>
         </div>
         <div class="card">
-            <div class="card-header"><h3>Servicios mas vendidos del mes</h3></div>
+            <div class="card-header"><h3>Mas vendidos del mes</h3></div>
             <div class="card-body p-0"><ul class="list-group list-group-flush" id="listaTopServicios"></ul></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-triangle-exclamation mr-1 text-warning"></i> Productos por agotarse</h3></div>
+            <div class="card-body p-0"><ul class="list-group list-group-flush" id="listaStockBajo"></ul></div>
         </div>
     </div>
 </div>

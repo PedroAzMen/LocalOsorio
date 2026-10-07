@@ -1,6 +1,7 @@
 <?php
 require_once(rutaBase . 'php' . DS . 'conexion' . DS . 'conexion.php');
 require_once(rutaBase . 'php' . DS . 'model' . DS . 'model_log.php');
+require_once(rutaBase . 'php' . DS . 'model' . DS . 'model_inventario.php');
 
 class ModelFacturas
 {
@@ -65,7 +66,7 @@ class ModelFacturas
         $datos['observaciones'] = $datos['observaciones'] === '' ? null : $datos['observaciones'];
         $datos['descuento'] = $datos['descuento'] === '' || $datos['descuento'] === null ? '0' : $datos['descuento'];
 
-        $lineas = count($datos['servicios']);
+        $lineas = count($datos['items']);
         if (
             !Validar::entero($datos['id_clientes']) || !Validar::entero($datos['id_metodos_pago'])
             || ($datos['id_citas'] !== null && !Validar::entero($datos['id_citas']))
@@ -78,7 +79,7 @@ class ModelFacturas
         }
         for ($i = 0; $i < $lineas; $i++) {
             if (
-                !Validar::entero($datos['servicios'][$i])
+                !preg_match('/^[SP][1-9][0-9]*$/', (string)$datos['items'][$i])
                 || ($datos['profesionales'][$i] !== '' && !Validar::entero($datos['profesionales'][$i]))
                 || !Validar::numeroenrango($datos['cantidades'][$i], 1, 99)
                 || !Validar::patronnumeros($datos['valores'][$i])
@@ -113,20 +114,26 @@ class ModelFacturas
                 }
             }
 
-            // Se arma el detalle con los nombres oficiales de los servicios; los totales se calculan aqui, nunca en el navegador
+            // Se arma el detalle con los nombres oficiales de servicios y productos; los totales se calculan aqui, nunca en el navegador
             $detalle = array();
             $subtotal = 0;
-            foreach ($datos['servicios'] as $i => $idServicio) {
-                $servicio = conexion::consultarUno($mysqli, "SELECT nombre FROM servicios WHERE id_servicios = ? AND id_estados = 1", "i", array($idServicio));
-                if (!$servicio) {
-                    return self::cancelar($mysqli, 'Alguno de los servicios no existe o esta inactivo');
+            foreach ($datos['items'] as $i => $item) {
+                $esProducto = $item[0] == 'P';
+                $idItem = (int)substr($item, 1);
+                if ($esProducto) {
+                    $registro = conexion::consultarUno($mysqli, "SELECT nombre FROM productos WHERE id_productos = ? AND id_estados = 1", "i", array($idItem));
+                } else {
+                    $registro = conexion::consultarUno($mysqli, "SELECT nombre FROM servicios WHERE id_servicios = ? AND id_estados = 1", "i", array($idItem));
+                }
+                if (!$registro) {
+                    return self::cancelar($mysqli, 'Alguno de los servicios o productos no existe o esta inactivo');
                 }
                 $idProfesional = $datos['profesionales'][$i] === '' ? null : (int)$datos['profesionales'][$i];
                 $cantidad = (int)$datos['cantidades'][$i];
                 $valorUnitario = (float)$datos['valores'][$i];
                 $valorTotal = $cantidad * $valorUnitario;
                 $subtotal += $valorTotal;
-                $detalle[] = array((int)$idServicio, $idProfesional, $servicio['nombre'], $cantidad, $valorUnitario, $valorTotal);
+                $detalle[] = array($esProducto ? null : $idItem, $esProducto ? $idItem : null, $idProfesional, $registro['nombre'], $cantidad, $valorUnitario, $valorTotal);
             }
             $descuento = (float)$datos['descuento'];
             if ($descuento > $subtotal) {
@@ -146,10 +153,17 @@ class ModelFacturas
             $idFactura = conexion::ejecutar($mysqli, $sql, "siiisdddisiis", $parametros);
             ModelLog::log($mysqli, 'facturas', $idFactura, $sql, ModelLog::CREAR, $parametros);
 
-            $sqlDetalle = "INSERT INTO facturas_detalle (id_facturas, id_servicios, id_profesionales, descripcion, cantidad, valor_unitario, valor_total)
-            VALUES (?, ?, ?, ?, ?, ?, ?);";
+            $sqlDetalle = "INSERT INTO facturas_detalle (id_facturas, id_servicios, id_productos, id_profesionales, descripcion, cantidad, valor_unitario, valor_total)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
             foreach ($detalle as $linea) {
-                conexion::ejecutar($mysqli, $sqlDetalle, "iiisidd", array_merge(array($idFactura), $linea));
+                conexion::ejecutar($mysqli, $sqlDetalle, "iiiisidd", array_merge(array($idFactura), $linea));
+                // Los productos descuentan inventario; si no hay stock se cancela toda la factura
+                if ($linea[1] !== null) {
+                    $movimiento = ModelInventario::registrarMovimiento($mysqli, $linea[1], ModelInventario::VENTA, $linea[4], null, $idFactura, 'VENTA ' . $numero);
+                    if (is_string($movimiento)) {
+                        return self::cancelar($mysqli, $movimiento);
+                    }
+                }
             }
 
             if ($datos['id_citas'] !== null) {
@@ -175,15 +189,32 @@ class ModelFacturas
     public static function anular($id, $motivo)
     {
         $mysqli = conexion::conectar();
-        $sql = "UPDATE facturas SET id_estados = ?, motivo_anulacion = ?, id_usuarios_anulacion = ?, fecha_anulacion = ?
-        WHERE id_facturas = ? AND id_estados = ?;";
-        $parametros = array(self::ANULADA, $motivo, Sesion::GetParametro('id'), date('Y-m-d H:i:s'), $id, self::ACTIVA);
-        $afectadas = conexion::ejecutar($mysqli, $sql, "isisii", $parametros);
-        if ($afectadas > 0) {
+        $mysqli->begin_transaction();
+        try {
+            $sql = "UPDATE facturas SET id_estados = ?, motivo_anulacion = ?, id_usuarios_anulacion = ?, fecha_anulacion = ?
+            WHERE id_facturas = ? AND id_estados = ?;";
+            $parametros = array(self::ANULADA, $motivo, Sesion::GetParametro('id'), date('Y-m-d H:i:s'), $id, self::ACTIVA);
+            $afectadas = conexion::ejecutar($mysqli, $sql, "isisii", $parametros);
+            if ($afectadas == 0) {
+                return self::cancelar($mysqli, 'La factura no existe o ya estaba anulada');
+            }
             ModelLog::log($mysqli, 'facturas', $id, $sql, ModelLog::EDITAR, $parametros);
+
+            // Los productos vendidos regresan al inventario
+            $factura = conexion::consultarUno($mysqli, "SELECT numero FROM facturas WHERE id_facturas = ?", "i", array($id));
+            $productos = conexion::consultar($mysqli, "SELECT id_productos, SUM(cantidad) AS cantidad FROM facturas_detalle WHERE id_facturas = ? AND id_productos IS NOT NULL GROUP BY id_productos", "i", array($id));
+            foreach ($productos as $producto) {
+                ModelInventario::registrarMovimiento($mysqli, $producto['id_productos'], ModelInventario::ANULACION_VENTA, (int)$producto['cantidad'], null, $id, 'ANULACION ' . $factura['numero']);
+            }
+            $mysqli->commit();
+        } catch (Throwable $e) {
+            $mysqli->rollback();
+            $mysqli->close();
+            throw $e;
         }
         $mysqli->close();
-        return $afectadas > 0 ? array('status' => '1', 'mensaje' => 'Factura anulada') : array('status' => '2', 'mensaje' => 'La factura no existe o ya estaba anulada');
+        $mensaje = count($productos) > 0 ? 'Factura anulada. Los productos regresaron al inventario' : 'Factura anulada';
+        return array('status' => '1', 'mensaje' => $mensaje);
     }
 
     public static function pdf($id)

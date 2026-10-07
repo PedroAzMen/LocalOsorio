@@ -47,6 +47,57 @@ class model_cargar_select
         return self::opciones($sql, 'id_servicios', 'nombre', array('precio', 'duracion'));
     }
 
+    /**
+     * Servicios y productos para las lineas de la factura, agrupados.
+     * El valor lleva prefijo S (servicio) o P (producto); los productos exponen el stock disponible.
+     */
+    public static function cargarItemsFactura()
+    {
+        $mysqli = conexion::conectar();
+        $servicios = conexion::consultar($mysqli, "SELECT S.id_servicios AS id, CONCAT(S.nombre, ' (', C.nombre, ')') AS nombre, S.precio
+        FROM servicios S
+        JOIN categorias_servicios C ON C.id_categorias_servicios = S.id_categorias_servicios
+        WHERE S.id_estados = 1
+        ORDER BY C.nombre, S.nombre");
+        $productos = conexion::consultar($mysqli, "SELECT id_productos AS id, CONCAT(nombre, IF(marca IS NULL, '', CONCAT(' - ', marca))) AS nombre, precio_venta AS precio, stock
+        FROM productos
+        WHERE id_estados = 1
+        ORDER BY nombre");
+        $mysqli->close();
+
+        if (count($servicios) == 0 && count($productos) == 0) {
+            return array('status' => '0');
+        }
+        $html = '';
+        if (count($servicios) > 0) {
+            $html .= '<optgroup label="SERVICIOS">';
+            foreach ($servicios as $s) {
+                $html .= '<option value="S' . (int)$s['id'] . '" data-precio="' . htmlspecialchars($s['precio']) . '" data-tipo="S">' . htmlspecialchars($s['nombre']) . '</option>';
+            }
+            $html .= '</optgroup>';
+        }
+        if (count($productos) > 0) {
+            $html .= '<optgroup label="PRODUCTOS">';
+            foreach ($productos as $p) {
+                $agotado = $p['stock'] <= 0 ? ' disabled' : '';
+                $html .= '<option value="P' . (int)$p['id'] . '" data-precio="' . htmlspecialchars($p['precio']) . '" data-tipo="P" data-stock="' . (int)$p['stock'] . '"' . $agotado . '>'
+                    . htmlspecialchars($p['nombre']) . ' [Stock: ' . (int)$p['stock'] . ']</option>';
+            }
+            $html .= '</optgroup>';
+        }
+        return array('status' => '1', 'html' => $html);
+    }
+
+    public static function cargarCategoriasProductos()
+    {
+        return self::opciones("SELECT id_categorias_productos, nombre FROM categorias_productos WHERE id_estados = 1 ORDER BY nombre", 'id_categorias_productos', 'nombre');
+    }
+
+    public static function cargarTiposMovimientoManual()
+    {
+        return self::opciones("SELECT id_tipos_movimientos_inventario, nombre FROM tipos_movimientos_inventario WHERE id_tipos_movimientos_inventario IN (2, 5, 6, 7) ORDER BY id_tipos_movimientos_inventario", 'id_tipos_movimientos_inventario', 'nombre');
+    }
+
     public static function cargarProfesionales()
     {
         return self::opciones("SELECT id_profesionales, nombre, color FROM profesionales WHERE id_estados = 1 ORDER BY nombre", 'id_profesionales', 'nombre', array('color'));

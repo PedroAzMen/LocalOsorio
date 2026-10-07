@@ -37,5 +37,12 @@ function cargarIndicadores() {
       top += '<li class="list-group-item d-flex justify-content-between"><span>' + escaparHtml(s.servicio) + ' <small class="text-muted">x' + s.cantidad + "</small></span><b>" + formatoMoneda(s.total) + "</b></li>";
     });
     $("#listaTopServicios").html(top || '<li class="list-group-item text-muted">Sin ventas este mes</li>');
+
+    var stock = "";
+    r.stockBajo.forEach(function (p) {
+      var color = p.stock == 0 ? "badge-danger" : "badge-warning";
+      stock += '<li class="list-group-item d-flex justify-content-between"><span>' + escaparHtml(p.nombre) + ' <small class="text-muted">(min. ' + p.stock_minimo + ')</small></span><span class="badge ' + color + '">' + (p.stock == 0 ? "AGOTADO" : p.stock + " und") + "</span></li>";
+    });
+    $("#listaStockBajo").html(stock || '<li class="list-group-item text-muted">Todos los productos tienen stock suficiente</li>');
   });
 }

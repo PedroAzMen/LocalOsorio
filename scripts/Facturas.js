@@ -1,5 +1,5 @@
 var CONTROLADOR = "controller_facturas";
-var opcionesServicios = "";
+var opcionesItems = "";
 var opcionesProfesionales = "";
 
 $(document).ready(function () {
@@ -7,14 +7,10 @@ $(document).ready(function () {
   iniciarSelectClientes("selectCliente", "ModalFactura");
   buscar_registros();
 
-  // Opciones de servicios y profesionales para las lineas del detalle
-  $.when(
-    $.post(urlBase + "php/controller/controller_cargar_select.php", { select: "cargarServicios" }, null, "json"),
-    $.post(urlBase + "php/controller/controller_cargar_select.php", { select: "cargarProfesionales" }, null, "json")
-  ).done(function (servicios, profesionales) {
-    opcionesServicios = servicios[0].html || "";
+  // Opciones de servicios/productos y profesionales para las lineas del detalle
+  $.when(cargarItems(), $.post(urlBase + "php/controller/controller_cargar_select.php", { select: "cargarProfesionales" }, null, "json")).done(function (items, profesionales) {
     opcionesProfesionales = profesionales[0].html || "";
-    if (!opcionesServicios) toastAviso("Registre servicios en Parametros > Servicios para poder facturar", "warning");
+    if (!opcionesItems) toastAviso("Registre servicios o productos para poder facturar", "warning");
 
     var idCita = $_GET("cita");
     var idFactura = $_GET("factura");
@@ -22,9 +18,14 @@ $(document).ready(function () {
     if (idFactura) VerPdf(idFactura);
   });
 
-  $("#detalleFactura").on("change", ".linea-servicio", function () {
-    var precio = $(this).find(":selected").data("precio");
-    $(this).closest("tr").find(".linea-valor").val(Math.round(precio || 0));
+  $("#detalleFactura").on("change", ".linea-item", function () {
+    var opcion = $(this).find(":selected");
+    var fila = $(this).closest("tr");
+    fila.find(".linea-valor").val(Math.round(opcion.data("precio") || 0));
+    // Los productos muestran el stock disponible y limitan la cantidad
+    var esProducto = opcion.data("tipo") == "P";
+    fila.find(".linea-cantidad").attr("max", esProducto ? opcion.data("stock") : 99);
+    fila.find(".linea-stock").text(esProducto ? "Disponible: " + opcion.data("stock") : "");
     calcularTotales();
   });
   $("#detalleFactura").on("input change", ".linea-cantidad, .linea-valor", calcularTotales);
@@ -116,6 +117,13 @@ function pintarResumen(resumen) {
   $("#resumenVentas").html(html);
 }
 
+// Servicios y productos (el stock cambia con cada venta, por eso se recarga)
+function cargarItems() {
+  return $.post(urlBase + "php/controller/controller_cargar_select.php", { select: "cargarItemsFactura" }, null, "json").done(function (result) {
+    opcionesItems = result.html || "";
+  });
+}
+
 function showModalFactura() {
   limpiarValidaciones("#frmFactura");
   $("#id_citas, #observaciones").val("");
@@ -129,10 +137,11 @@ function showModalFactura() {
   $("#ModalFactura").modal("show");
 }
 
-function agregarLinea(idServicio, idProfesional, precio) {
+// idItem: S<id> para servicio, P<id> para producto
+function agregarLinea(idItem, idProfesional, precio) {
   var fila = $(
     "<tr>" +
-      '<td><select class="form-control linea-servicio" name="servicio[]"><option></option>' + opcionesServicios + "</select></td>" +
+      '<td><select class="form-control linea-item" name="item[]"><option></option>' + opcionesItems + '</select><small class="text-muted linea-stock"></small></td>' +
       '<td><select class="form-control linea-profesional" name="profesional[]"><option value="">Sin asignar</option>' + opcionesProfesionales + "</select></td>" +
       '<td><input type="number" class="form-control linea-cantidad" name="cantidad[]" min="1" max="99" value="1"></td>' +
       '<td><input type="number" class="form-control linea-valor text-right" name="valor_unitario[]" min="0" step="100" value="0"></td>' +
@@ -142,10 +151,10 @@ function agregarLinea(idServicio, idProfesional, precio) {
   );
   $("#detalleFactura").append(fila);
   var padre = $("#ModalFactura .modal-content");
-  fila.find(".linea-servicio").select2({ language: "es", dropdownParent: padre, placeholder: "Seleccione el servicio" });
+  fila.find(".linea-item").select2({ language: "es", dropdownParent: padre, placeholder: "Seleccione el servicio o producto" });
   fila.find(".linea-profesional").select2({ language: "es", dropdownParent: padre });
-  if (idServicio) {
-    fila.find(".linea-servicio").val(idServicio).trigger("change");
+  if (idItem) {
+    fila.find(".linea-item").val(idItem).trigger("change");
     // Respeta el precio pactado al agendar
     if (precio !== undefined) fila.find(".linea-valor").val(Math.round(precio));
   }
@@ -154,7 +163,7 @@ function agregarLinea(idServicio, idProfesional, precio) {
 }
 
 function quitarLinea(boton) {
-  if ($("#detalleFactura tr").length == 1) return toastAviso("La factura debe tener al menos un servicio", "warning");
+  if ($("#detalleFactura tr").length == 1) return toastAviso("La factura debe tener al menos un item", "warning");
   $(boton).closest("tr").remove();
   calcularTotales();
 }
@@ -184,7 +193,7 @@ function cargarDesdeCita(idCita) {
     $("#selectCliente").append(new Option(c.cliente, c.id_clientes, true, true)).trigger("change").prop("disabled", true);
     $("#infoCita").text("Al generar la factura la cita quedara marcada como ATENDIDA.").removeClass("d-none");
     c.servicios.forEach(function (s) {
-      agregarLinea(s.id_servicios, c.id_profesionales, s.precio);
+      agregarLinea("S" + s.id_servicios, c.id_profesionales, s.precio);
     });
     if (c.servicios.length == 0) agregarLinea();
   });
@@ -193,13 +202,22 @@ function cargarDesdeCita(idCita) {
 function GuardarFactura(form) {
   if (!validarcampos("#" + form)) return;
   var lineasValidas = true;
+  var cantidadesProducto = {};
+  var sinStock = "";
   $("#detalleFactura tr").each(function () {
     var cantidad = parseInt($(this).find(".linea-cantidad").val());
-    if (!$(this).find(".linea-servicio").val() || !(cantidad >= 1 && cantidad <= 99) || $(this).find(".linea-valor").val() === "" || parseFloat($(this).find(".linea-valor").val()) < 0) {
+    var opcion = $(this).find(".linea-item :selected");
+    if (!$(this).find(".linea-item").val() || !(cantidad >= 1 && cantidad <= 99) || $(this).find(".linea-valor").val() === "" || parseFloat($(this).find(".linea-valor").val()) < 0) {
       lineasValidas = false;
     }
+    // Un mismo producto puede ir en varias lineas: se valida el total contra el stock
+    if (opcion.data("tipo") == "P") {
+      cantidadesProducto[opcion.val()] = (cantidadesProducto[opcion.val()] || 0) + (cantidad || 0);
+      if (cantidadesProducto[opcion.val()] > opcion.data("stock")) sinStock = opcion.text();
+    }
   });
-  if (!lineasValidas) return toastAviso("Complete el servicio, cantidad (1-99) y valor de cada linea", "error");
+  if (!lineasValidas) return toastAviso("Complete el servicio o producto, cantidad (1-99) y valor de cada linea", "error");
+  if (sinStock) return toastAviso("Stock insuficiente: " + sinStock, "error");
   var totales = calcularTotales();
   if (totales.descuento > totales.subtotal) return toastAviso("El descuento no puede ser mayor al subtotal", "error");
 
@@ -216,6 +234,7 @@ function GuardarFactura(form) {
         $("#ModalFactura").modal("hide");
         history.replaceState(null, "", "Facturas.php");
         buscar_registros();
+        cargarItems();
         Swal.fire({
           icon: "success",
           title: "Factura " + escaparHtml(result.numero),
@@ -264,6 +283,7 @@ function AnularFactura(id, numero) {
       if (r.status == "1") {
         toastAviso(r.mensaje, "success");
         buscar_registros();
+        cargarItems();
       } else {
         alertaError(r.mensaje);
       }

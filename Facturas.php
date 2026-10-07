@@ -76,7 +76,7 @@ include_once('php/includes/template.php');
                         <table class="table table-sm tabla-detalle-factura">
                             <thead>
                                 <tr>
-                                    <th style="width:38%">Servicio</th>
+                                    <th style="width:38%">Servicio / Producto</th>
                                     <th style="width:22%">Profesional</th>
                                     <th style="width:10%">Cant.</th>
                                     <th style="width:14%">Valor unitario</th>
@@ -87,7 +87,7 @@ include_once('php/includes/template.php');
                             <tbody id="detalleFactura"></tbody>
                         </table>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-secondary mb-3" onclick="agregarLinea();"><i class="ik ik-plus"></i> Agregar servicio</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary mb-3" onclick="agregarLinea();"><i class="ik ik-plus"></i> Agregar servicio o producto</button>
                     <div class="row">
                         <div class="col-md-7 form-group">
                             <label for="observaciones">Observaciones</label>

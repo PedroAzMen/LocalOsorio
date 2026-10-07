@@ -23,7 +23,8 @@ try {
                 'id_metodos_pago' => Controlador::post('selectMetodoPago'),
                 'descuento' => Controlador::post('descuento'),
                 'observaciones' => Controlador::post('observaciones'),
-                'servicios' => Controlador::postArray('servicio'),
+                // Cada item llega como S<id> (servicio) o P<id> (producto)
+                'items' => Controlador::postArray('item'),
                 'profesionales' => Controlador::postArray('profesional'),
                 'cantidades' => Controlador::postArray('cantidad'),
                 'valores' => Controlador::postArray('valor_unitario'),
